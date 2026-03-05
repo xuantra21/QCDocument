@@ -1,0 +1,34 @@
+---
+title: "Perps Explorer [Outdated]"
+description: "Used for statistical analysis and comparison of Perp Dexes on the market."
+---
+
+# Purpose & Goal
+- Traders can view detailed information about a listed Perp Dex to decide which exchange to trade on.
+- Provides detailed data on volume, transaction fees, and over 30 comparative parameters between Perp DEXs, helping Perpdex partners and traders clearly understand the transparency and growth potential within the ecosystem.
+
+---
+
+## 🧩 1. Scope & Description
+- Dashboard with over 30 Perpdex exchanges (which Copin has integrated), each with more than 30 different comparison parameters.
+- Function to allow users to report data errors.
+- Displays current events being held by Perps Dex - to show partner events, Copiers can follow and participate in events.
+- Admin site for entering data for each Perpdex, with 2 roles: Admin (approval), Content (data entry).
++ Change history
++ Content loaded from CSV file
+
+---
+## 🧩 2. Known Issues / Limitations
+- If you have any questions, please contact PO [Mr. Long Nam], BE, or QC [Ms. Tra].
+- File CSV import content on dev: https://docs.google.com/spreadsheets/d/1zbi9pdhUvG_jP-h7gkcMcrF_N0dsGGCrLROpE9vebOM/edit?gid=251992617#gid=251992617
+- File CSV import content on prod: https://docs.google.com/spreadsheets/d/1IuXhmO8Jj4dtML6d_SAGEaSnGKtlkdnsDJXwVtlgELE/edit?gid=1981852404#gid=1981852404
+
+---
+## 🧩 3. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **List Perpdex event ** |/perpdex-events?isPublic=true|
+| **List all Perpdex ** |/perpdex/list|
+
+

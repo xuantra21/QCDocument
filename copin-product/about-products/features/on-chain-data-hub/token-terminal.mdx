@@ -1,0 +1,178 @@
+---
+title: "Token Terminal V2 Integration"
+description: "Helps users see the movements of traders in a specific market"
+---
+
+# Purpose & Goal
+
+- Refresh the token terminal interface
+- Realtime traders open orders on the price chart
+- Show direction and size
+- Draw liq Heatmap 
+
+---
+
+## 🧩 1. User Flow / Preconditions
+
+- Only elite Users (and IF) have permission to access
+
+------
+
+## 🧩 2. Description
+
+### TOKEN STATISTIC
+
+![Token Statistic](/images/token-terminal/token-statistic.png)
+
+| Title | Description | Accuracy |
+|-----------|--------------|----------|
+| **Positions** | Total long and short positions | totalLong + totalShort |
+| **Position Change**| Total Position change after 1 hour | Total position after - Total position before |
+| **Open Interest** | Total long and short volumes | totalTraderLong + totalTraderShort |
+| **OI Change**| Total Open Position change after 1 hour | Total OI volumes after - Total OI volumes before |
+| **Most Bullish** | Trader group with the largest L/S ratio |
+| **Most Bearish** | Trader group with the smallest L/S ratio |
+| **L/S Ratio** | The percentage of Long/Short trades out of the total trades | l/s ratio = total long /(total long + total short) |
+
+
+### ALL TRADER OI BY SIZE
+Support users to track the Open Interest distribution of open positions on Perp DEX (Hyperliquid, GMX, Kwenta…), displayed as:
+- Trader distribution chart (bubble cluster)
+- Long/Short statistics
+- Long Rate – Short Rate
+- Long Volume – Short Volume
+- Total number of long/short traders
+- Top 100 positions (sorted by size desc) by timeframe, market and selected group of traders
+
+![Open Interest](/images/token-terminal/open-interest-chart.png)
+
+| Metric | Meaning | Calculation Rule |
+|--------|---------|-----------------|
+| **Long Volume** | Total USD value of open Long positions | `SUM(size WHERE isLong = true)` |
+| **Short Volume** | Total USD value of open Short positions | `SUM(size WHERE isLong = false)` |
+| **Long Rate (%)** | Percentage of traders holding Long positions | `(longTraders / totalTraders) × 100` |
+| **Short Rate (%)** | Percentage of traders holding Short positions | `(shortTraders / totalTraders) × 100` |
+| **Long Traders** | Number of traders opening Long positions | `COUNT(where isLong = true)` |
+| **Short Traders** | Number of traders opening Short positions | `COUNT(where isLong = false)` |
+| **Total Traders** | Total traders with open positions | `longTraders + shortTraders` |
+| **Ranking** | Top trader positions by size | Sort by `size` desc → take first 100 records |
+
+- Each circle represents **one active trader position**
+- Bubble **size** is proportional to the position `size` value  
+  → Larger size = greater market exposure  
+- Bubble **color** is based on direction:  
+  - 🟢 Green = Long position (`isLong = true`)  
+  - 🔴 Red = Short position (`isLong = false`)
+- Hover tooltip must display:
+  - Wallet Address (shortened)
+  - Trading Pair / Token
+  - Position Size in USD
+  - Direction (Long / Short)
+- Clicking a bubble opens the **Openning Position Detail**
+
+
+### HISTORICAL OPEN INTEREST
+Extends the *All Traders OI by Size* dataset into a time-based visualization, displaying how market price moves together with long/short Open Interest and trader entry events.
+
+![Historical OI](/images/token-terminal/historical-oi-chart.png)
+
+What the chart displays
+- **Token price line** (e.g., BTC/ETH) over the selected timeframe
+- **Long/Short Open Interest bars** behind the price line  
+  - 🟢 Green = Total OI Long  
+  - 🔴 Red = Total OI Short  
+- **Trader entry markers** on price line when a position is opened
+  - Long → marker **above** price line  
+  - Short → marker **below** price line  
+- **Mini OI line chart** below, showing aggregated OI trend
+- X-axis → Time progression within selected timeframe  
+- Right Y-axis → Token price  
+- Left Y-axis → Open Interest value (Long + Short)
+
+Trader marker visibility rules
+- Display **only** if position `status = OPEN`
+- Marker timestamp must align with `openBlockTime`
+- If position becomes CLOSED → marker **must disappear**
+- If user selects a **Trader Group** filter:
+  - Only traders in that group are shown 
+
+![Hover](/images/token-terminal/Hover-historical-oi-chart.png)
+
+- When hovering a timestamp with trader entries:
+  - Show list of traders who opened positions at that time
+  -> Note: Chỉ show những Traders mà đang có lệnh Open Position ở chart OI by Size 
+  - Highlight all matching markers on the main chart
+  - Tooltip displays: Time, Mark Price, Total OI Long, Total OI Short, number of traders
+  -> Note: Total OI Long, Total OI Short luôn show Total của ALL TRADERS ở ALL PROTOCOLS vào cùng 1 timeframe (không tính riêng theo từng Group Bookmark hay Protocols)
+- When hovering a timestamp with no trader entries:
+  - Trader list is hidden
+  - Tooltip only displays price and OI information
+
+
+### POSITION BREAKDOWN
+Breaks down all **OPEN** perp positions into predefined *Label & Bias* groups  
+(e.g. Whale, Shark, Big Rekt, Giga Gainer…).
+
+![Position BreakdownOpen ](/images/token-terminal/position-breakdown.png)
+
+Each label row represents aggregated statistics from traders in that category:
+
+| Column | Definition |
+|--------|------------|
+| **Label & Bias** | Trader segment grouped by wallet size & recent performance trend (Bullish/Bearish indicator). |
+| **Positions** | Total number of currently open positions in the group. |
+| **Value** | Total notional value of all open positions. |
+| **±5% Liq** | Percent of value that becomes liquidable if price moves **±5%**. |
+| **±10% Liq** | Percent of value that becomes liquidable if price moves **±10%**. |
+
+Liquidation Risk Bar Logic
+- Long Liquidable Value: Value of Long positions that liquidate if price **drops** by threshold
+- Short Liquidable Value: Value of Short positions that liquidate if price **rises** by threshold
+
+
+### LIQUIDATION HEATMAP
+Identifies **critical liquidation price zones** for Long & Short positions.
+The chart will go from -30% to +30% with each step of 0.5% price -> There are 120 bucketIndex points on the chart
+
+![liquid-heatmap](/images/token-terminal/liquid-heatmap.png)
+
+- **X-axis:** Token price  
+- **Y-axis:** Total liquidation value at risk (USD)
+
+**Color Meaning**
+- 🔴 Red area → Long liquidations if price **drops**
+- 🟢 Green area → Short liquidations if price **rises**
+
+**Hover Tooltip**
+- **Price Zone** — sensitive price range for liquidation  
+  *(includes percentage distance from current price)*
+- **Liquidation Exposure** — notional value liquidated **within this zone**
+- **Cumulative Volume Risk** — total liquidatable volume **up to this zone**
+- **Cumulative Collateral Risk** — total collateral at risk tied to these positions
+- **Open Positions at Risk** — count of still-open positions that would be liquidated
+- **Main Impacted** — most-affected trader labels/segments in this zone  
+  *(e.g. Whale, Shark, Semi-Rekt)*
+
+---
+## 🧩 3. Known Issues / Limitations
+- Chart OI BY SIZE sẽ chạy realtime, 3 chart (Historical OI, Liquidation Heatmap, Position Breakdown) sẽ chạy snapshot mỗi 30ph 1 lần, 1 lần chạy mất khoảng 10-20ph
+- Chart Historical OI, trong trường hợp snapshot có vấn đề nên không trả về đúng data thì BE sẽ tự động điền vào chỗ chart thiếu sẽ là Avg data 2 cái gần nó nhất (trước và sau) 
+- Các sàn CROSS sẽ không có chart Liquidation Heatmap và Position Breakdown (ngoại trừ Hyperliquid): DYDX, HMX, Synthetix, BSX, POLYNOMIAL_L2
+- Chart Liquidation Heatmap nếu giá liquidation của Open Position mà nằm ngoài range -30% - 30% thì sẽ không được tính vào data
+- Chart Position Breakdown sẽ không breakdown theo account trader mà theo Label
+- Chart Position Breakdown, nếu account không có label trong position statistic thì sẽ không có data
+-> Có nhiều nguyên nhân, ví dụ 1 New Trader đang Open position chưa close nên sẽ chưa có Label Statistic thì chart Position Breakdown sẽ không ghi nhận
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **Token Statistic** |/token-terminals/position-breakdown|
+| **OI by SIZE** |/graphql|
+| **Historical OI** |/public/position/open-interest-snapshot|
+| **Position Breakdown** |/token-terminals/position-breakdown|
+| **Liquidation heatmap** |/token-terminals/liquidation-heatmap|
+
+
+

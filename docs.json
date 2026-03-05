@@ -1,0 +1,97 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "willow",
+  "name": "copin-docs",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Copin Docs",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "copin-product/introduction/welcome"
+            ]
+          },
+          {
+            "group": "About Products",
+            "pages": [
+              "copin-product/about-products/overview",
+              {
+                "group": "Features",
+                "pages": [
+                  {
+                    "group": "Authen",
+                    "pages": [
+                      "copin-product/about-products/features/authen/authentication",
+                      "copin-product/about-products/features/authen/permission"
+                    ]
+                  },
+                  "copin-product/about-products/features/affiliate-program",
+                  {
+                    "group": "On-Chain Data Hub",
+                    "pages": [
+                      "copin-product/about-products/features/on-chain-data-hub/perp-explorer-protocols",
+                      "copin-product/about-products/features/on-chain-data-hub/order-position-detail",
+                      "copin-product/about-products/features/on-chain-data-hub/trader-profile",
+                      "copin-product/about-products/features/on-chain-data-hub/hyperliquid-profile",
+                      "copin-product/about-products/features/on-chain-data-hub/backtesting",
+                      "copin-product/about-products/features/on-chain-data-hub/home-page",
+                      "copin-product/about-products/features/on-chain-data-hub/trader-explorer",
+                      "copin-product/about-products/features/on-chain-data-hub/hyperliquid-explorer",
+                      "copin-product/about-products/features/on-chain-data-hub/trader-bookmark",
+                      "copin-product/about-products/features/on-chain-data-hub/open-interest",
+                      "copin-product/about-products/features/on-chain-data-hub/trader-board",
+                      "copin-product/about-products/features/on-chain-data-hub/live-trades",
+                      "copin-product/about-products/features/on-chain-data-hub/subscription",
+                      "copin-product/about-products/features/on-chain-data-hub/token-terminal"
+                    ]
+                  },
+                  {
+                    "group": "Copy Wallet Management",
+                    "pages": [
+                      "copin-product/about-products/features/wallet-management"
+                    ]
+                  },
+                  {
+                    "group": "Copy-Trading Management",
+                    "pages": [
+                      "copin-product/about-products/features/copy-trading-management/copy-trading-setting",
+                      "copin-product/about-products/features/copy-trading-management/copy-trading-history",
+                      "copin-product/about-products/features/copy-trading-management/copy-trading-activities",
+                      "copin-product/about-products/features/copy-trading-management/copier-ranking",
+                      "copin-product/about-products/features/copy-trading-management/copin-lite",
+                      {
+                        "group": "Alert BOT",
+                        "pages": [
+                          "copin-product/about-products/features/copy-trading-management/alert-bot/telegram-webhook-alert"
+                        ]
+                      },
+                      "copin-product/about-products/features/copy-trading-management/security"
+                    ]
+                  },
+                  {
+                    "group": "Common Components",
+                    "pages": [
+                      "copin-product/about-products/features/components"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

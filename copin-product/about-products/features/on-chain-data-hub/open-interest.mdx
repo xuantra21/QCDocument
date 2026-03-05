@@ -1,0 +1,103 @@
+---
+title: "Token Terminal V2 Integration"
+description: "Helps users see the movements of traders in a specific market"
+---
+
+# Purpose & Goal
+Support users to track the Open Interest distribution of open positions on Perp DEX (Hyperliquid, GMX, Kwenta…), displayed as:
+- Trader distribution chart (bubble cluster)
+- Long/Short statistics
+
+---
+
+## 🧩 1. User Flow / Preconditions
+
+- Login to view Open Interest
+- Select Filter
+
+| Metric | Detail|
+|--------|---------|-----------------|
+| **PAIRS** |Can select 1 pair, multi pairs, ignore pairs|
+| **TOP DATA** |Can select top 100, 200, 500 data return|
+| **SORT BY** |VOLUME, PNL, LATEST|
+| **OPEN INTEREST** |Last 24h, Yesterday, 7D, 14d, 30D, 60d, All Time|
+| **BY GROUP** |All Traders, or Bookmark Traders Group|
+| **Protocol** |Can select 1 or multi protocols|
+
+---
+
+## 🧩 2. Description
+
+![Open Interest](/images/open-interest/open-interest-data.png)
+
+### BUBBLE CHART
+
+| Metric | Meaning | Calculation Rule |
+|--------|---------|-----------------|
+| **Long Volume** | Total USD value of open Long positions | `SUM(size WHERE isLong = true)` |
+| **Short Volume** | Total USD value of open Short positions | `SUM(size WHERE isLong = false)` |
+| **Long Rate (%)** | Percentage of traders holding Long positions | `(longTraders / totalTraders) × 100` |
+| **Short Rate (%)** | Percentage of traders holding Short positions | `(shortTraders / totalTraders) × 100` |
+| **Long Traders** | Number of traders opening Long positions | `COUNT(where isLong = true)` |
+| **Short Traders** | Number of traders opening Short positions | `COUNT(where isLong = false)` |
+| **Total Traders** | Total traders with open positions | `longTraders + shortTraders` |
+
+- Each circle represents **one active trader position**
+- Bubble **size** is proportional to the position `size` value  
+  → Larger size = greater market exposure  
+- Bubble **color** is based on direction:  
+  - 🟢 Green = Long position (`isLong = true`)  
+  - 🔴 Red = Short position (`isLong = false`)
+- Hover tooltip must display:
+  - Wallet Address (shortened)
+  - Trading Pair / Token
+  - Position Size in USD
+  - Direction (Long / Short)
+- Clicking a bubble opens the **Openning Position Detail**
+
+
+### LIST OI
+Shows the real-time list of **open perp positions** that match the current market, trader group and filters.
+
+![List OI](/images/open-interest/list-OI.png)
+
+| Column | Meaning |
+|--------|---------|
+| **Time** | Time since the position was opened|
+| **Trader** | Masked wallet address and avatar of the trader. |
+| **Entry** | Direction (L/S), token pair and entry price|
+| **Value** | Notional value of the position in USD, leverage and Liquid Price |
+| **PNL** | Unrealized PnL of the position (green = profit, red = loss). |
+
+**Value filter **  
+- Users can filter by **position value range**:  
+  - `From` = minimum notional value  
+  - `To` = maximum notional value 
+
+### MARKET TAB
+Aggregated Open Interest stats per market (e.g. BTC, ETH, SOL) for the selected timeframe.
+
+![Market List](/images/open-interest/market-list.png)
+
+| Field | Source | Rule |
+|-----------------|-----------------|-----|
+| Market | `pair` → split take base asset (`BTC-USDT` → `BTC`) | Display token icon by base asset |
+| Price | `price` (fallback: `latestPrice`) | Rounded format |
+| Total Interest | `totalVolumeLong + totalVolumeShort` | |
+| Long Trades | `totalTraderLong` | Subtext: delta = `latestStat.totalTraderLong` |
+| Short Trades | `totalTraderShort` | Subtext: delta = `latestStat.totalTraderShort` |
+| Long Volume | `totalVolumeLong` | Subtext: delta = `latestStat.totalVolumeLong` |
+| Short Volume | `totalVolumeShort` | Subtext: delta = `latestStat.totalVolumeShort` |
+| Skew (bar) | `LongVolume% vs ShortVolume%` = `totalVolumeLong / (totalVolumeLong + totalVolumeShort)` | Display % and change from latestStat deltas |
+
+---
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **OI by SIZE** |/graphql|
+| **Market** |/public/position/open-interest?protocols=|

@@ -1,0 +1,57 @@
+---
+title: "Subscription"
+description: "Plan Subscription Management"
+
+---
+
+## 🧩 1. Description
+
+### PERMISSION PLANS
+- Copin's features from version 3.0 onwards will have corresponding permissions.
+- Each permission will define the limitations and conditions for using the feature corresponding to the subscription package the user is using.
+
+
+### 🧩 BUY SUBSCRIPTION
+- Have 3 Subscription [FREE - PRO - ELITE]
+- Buy Subscription: Mua theo tháng hoặc theo năm, nếu User Buy SUB theo Yearly thì sẽ được Copin discount 10% 
+- Extend Subscription: Có thể extend thêm 1 month, 3 months, 6 months, 1 years (-10%)
+- Upgrade Subscription: Upgrade bằng cách Mua mới 1 Subscription cao hơn level hiện tại [Ex: Đang là PRO thì sẽ mua mới gói ELITE]
+
+- Payment by Crypto & Credit/Debit Card
+[và có thể apply them các Promo Code và Discount Code]
+
+### 🧩 DISCOUNT CODE
+- There are two types of discount codes:
++ Partner Code: This type is for partners (only for referral users of that partner). There is no time limit; the Admin will set the Partner Discount Code to be no more than 25%.
++ Promo Code: This type is for all users. There are limits on the number of uses, time limits, etc., created by the Admin.
+
+Note:
+- If user enter a Partner dispute code (not from one of its partners) on Fungies - even if the payment is successful, Copin will automatically cancel the plan and manually refund the money within 30 days [user must contact the Copin team].
+- If user enter a Partner dispute code (not from one of its partners) on Coinpayments - an error will be reported immediately.
+- If user enter a 100% Promo discount code on Coinpayments or Fungies, both will report an error because bills under $1 cannot generate an invoice.
+- If the Promo Discount Code is applied on Coinpayments but not paid or payment fails [within 60 minutes], the system will not record it and Coinpayments will return the code; the system will then record the code with the status ACTIVE.
+- If the Promo Discount Code is applied on Fungies but not paid or payment fails, Fungies will no longer return the code with the status REDEEM.
+
+
+| Messegenser | Description/Call to action|
+|--------|---------|
+| **"Discount code already exists"** | Generate code using an existing Custom Code with status Active/Redeem/Expire|
+| **“The discount code is not applicable”** |Generate code with Plan = PRO and apply it for Buy ELITE |
+| **“The discount code is not applicable”** |Generate code with Period = 1 month and apply it for Buy PRO – 3 months. |
+| **“Discount code does not exist or expired”** |Apply the same code after it has expired. |
+| **"Can't find discount code"** |Generate discount code with Plan = PRO and apply it for Buy ELITE payment.... |
+| **"Can't create invoice"** |Generate discount code with Discount Percent = 100% and apply it during payment. |
+| **"Discount code has expired"** |Apply the same discount code after it has expired. |
+| **"The discount code had been exhauted"** |Discount Code with limit = 1 is used successfully via Fungies, then applied again via Fungies.|
+| **"Discount code already used"** |Discount Code with limit = 1 is used successfully via Coinpayment, then applied again via Coinpayment.|
+
+---
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **All** |/permissions/all|

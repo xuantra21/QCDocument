@@ -1,0 +1,83 @@
+---
+title: "Trader Profile"
+description: "Helps users see the ....."
+---
+
+# Purpose & Goal
+Support users to track ....
+
+---
+
+## 🧩 1. User Flow / Preconditions
+
+- View Trader Profile due to Permission
+
+---
+
+## 🧩 2. Description
+
+
+### LABEL TRADER by VOLUME
+
+| Tier | Label | Calculation Rule |
+|--------|---------|-----------------|
+| **VOLUME_TIER 1** | Shrimp |Average volume less than $1K|
+| **VOLUME_TIER 2** | Fish |Average volume between $1K and $10K|
+| **VOLUME_TIER 3** | Dolphin |Average volume between $10K and $100K|
+| **VOLUME_TIER 4** | Shark |Average volume between $100K and $1M|
+| **VOLUME_TIER 5** | Whale |Average volume between $1M and $10M|
+| **VOLUME_TIER 6** | Super Whale |Average volume between $10M and $100M|
+| **VOLUME_TIER 7** | Mega Whale |Average volume over $100M|
+
+TIP: Average volume = (totalVolumeLong + totalVolumeShort) / (totalTraderLong + totalTraderShort)
+
+
+### LABEL TRADER by PNL
+
+| Tier | Label | Calculation Rule |
+|--------|---------|-----------------|
+| **PNL_TIER 1** | Giga Rekt |PnL less than -$1M|
+| **PNL_TIER 2** | Big Rekt |PnL between -$1M and -$100K|
+| **PNL_TIER 3** | Semi Rekt |PnL between -$100K and -$10K|
+| **PNL_TIER 4** | Small Rekt |PnL between -$10K and $0|
+| **PNL_TIER 5** | Small Gainer |PnL between $0 and $10K|
+| **PNL_TIER 6** | Semi Gainer |PnL between $10 and $100K|
+| **PNL_TIER 7** | Big Gainer |PnL between $100 and $1M|
+| **PNL_TIER 8** | Giga Gainer |PnL over $1M|
+
+
+### Export Trade History CSV
+- Desktop only, Mobile: Not supported
+- Export Position History
+Records to export = Total records returned in Full History after applying filters (or full list if no filter)
+Remaining quota after export = Monthly Alert Quota − Records to export
+- Free User: Can export maximum 10 latest records, Records are taken from the Trader History list currently returned
+- Pro & Elite User:
++ Export Scenarios: Filter applied, Export only records matching the filter
++ If no data matches filter -> "Can't retrieve any data to export"
++ Large Data Export:
+Trader Profile: max 10,000 records
+Trader Explorer: max 3,000 records
++ Quota Validation: Confirm Export with insufficient quota: "You don't have enough quota to export data"
++ Filter Accuracy Requirements: Open Time, Close Time, Entry, Value, Leverage, Collateral, Fee, ROI, PNL
+
+### Report Incorrect Data
+- Purpose: Report Incorect data
+- Modal Flag Incorrect Data:
++ The Issue Description* (required): Max 800 characters -> Submit without description will displays “Description is required”.
++ Image: Only JPEG, PNG, WEBP, GIF, TIFF, BMP. Max 10mb file size
++ Telegram Contact
+- All submitted report data is delivered to the Lark Group “Report Data”
+
+
+---
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **OI ** |/|
+

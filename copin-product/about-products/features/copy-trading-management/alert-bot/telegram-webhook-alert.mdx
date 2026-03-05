@@ -1,0 +1,99 @@
+---
+title: "Telegram & Webhook Alert Integration"
+description: "Real-time trading and system alert integration via Telegram & Webhook"
+---
+
+# Purpose
+Copin’s **Telegram & Webhook Alert Bot** provides real-time notifications for copy-trading, order execution, system warnings, and account activities.
+
+---
+
+## 🧩 1. User Flow / Preconditions
+- Alert Watchlist, Alert Monthly Quota, Alert Channel Integration, Alert Customization, Alert Group Integration, Alert Webhook Integration depends on User Permission
+
+---
+
+## 🧩 2. Description
+
+| Category | Description |
+|-----------|--------------|
+| **Alert Watchlist** | The total number of specific Traders you are actively monitoring and for which you can set alerts |
+| **Alert Monthly Quota** | The total number of alert notifications the system sends in a given month. |
+| **Alert Channel Integration** | The number of unique communication channels you can connect to receive alert notifications. |
+| **Alert Customization** | The number of unique alert rules you can create with specific logic |
+| **Alert Group Integration** | The number of integrated groups that can receive alerts |
+| **Alert Webhook Integration** | The number of Webhook URLs you can set up to send alerts to a private system or application | 
+
+### 🧩 Alert Types
+
+#### COPIED TRADERS
+- Definition: This step identifies the source of the trading activity you want to track.
+- Must select which of your copied traders will generate the alerts. If no traders are currently copied, will need to start copying a trader first to utilize this feature.
+
+#### WHATLIST TRADERS
+- Definition: This step identifies the source of the trading activity you want to track.
+- Configuration: You can add new traders by searching their address. The list shows the address/label, the latest time they were added, the number of trades, and an action Delete.
+
+#### CUSTOM TRADER FILTER
+- Definition: This step is where you define the statistical criteria that traders must match to be included in the alert. The system will continuously monitor traders who fit these conditions.
+- Filter Limit: You must adjust your filter criteria to match less than 100 traders.
+- Filter Configuration Options:
+Time Frame: You can analyze trader data over a period of 7 days, 14 days, 30 days (default), or 60 days.
+Protocol & Market:
+Filter by specific Protocols (e.g., GMX, GRVX, HMX, BINGX).
+Filter by specific Market Pairs (e.g., 1000BONK, 1000PEPE).
+Statistical Fields: You can add criteria based on various fields, setting a Condition (e.g., Greater than, Less than) and a Value:
+Performance Metrics (All): Long PnL, Short PnL, Total Gain, Total Loss, Total Paid Fees, Total Volume....
+- Note: After set Filter Alert, system will start running notification 5 minutes later.
+
+#### CUSTOM TRADER GROUP
+- Definition: You can search for and add traders to a group.
+- Adding/Removing Traders: Traders can be added/removed by searching their address. The search results display their Total PnL and Total Volume to help you select. Once added, the traders are listed in the group with basic details like their address/label and when they were added.
+
+#### CUSTOM GROUP BOOKMARK
+- Definition: This step is where you select an existing, unnotified group of traders from your bookmarks to monitor.
+- Source: You must choose one of your existing, unnotified Bookmark Groups (e.g., "Tax Bookmark," "Trader Group," or "Trader Filter") to link to the alert rule.
+- Activation: Once a group is selected, you must click "Enable" to connect that saved group to the alert rule.
+- Group Management: If no unnotified groups are found, you are prompted to create a new group in the Bookmarks section.
+
+### 🧩 Alert Trigger (Condition)
+- Definition: This step specifies the event or action that will trigger the alert.
+- Available Actions: Alerts are triggered by specific Position Actions, which can be selected or deselected based on your monitoring needs:
+Open new position
+Increase a position
+Decrease a position
+Close a position
+Modify margin a position
+(Note: Triggers related to Balance actions, such as "Receive assets" and "Send assets," are currently in development and marked as Coming Soon. And Copied Alert haven't Modify margin alert)
+
+### 🧩 Alert Delivery Channel (Destination)
+- Definition: This step determines the destination where you will receive the alert notifications.
+- Available Channels:
+| Channel | Type | Description |
+|-----------|--------------|
+| **Telegram** | Direct Message | Click "Connect" to open Telegram and log in to receive alerts directly (session expires after $10$ minutes). |
+| **Telegram** | Group Message | Add the bot @CopinTrack_Bot to your desired Telegram group/channel, then provide the Group Chat ID and Group Name to connect. |
+| **Webhook** | N/A | Provide a Webhook URL (where the alert data will be sent) and a descriptive Webhook Name.|
+
+### 🧩 Alert Test
+- Definition: This step allows the user to test whether the Alert Channel has been successfully added and how it will send notifications.
+- There will be no limit to the number of alert tests, and no deductions will be made from the Monthly Alert Quota.
+- [Message] can be customized up to 300 characters.
+
+---
+## 🧩 3. Other
+| Case | Description |
+|-----------|--------------|
+| **Free User haven't permissiotion to Custom Alert ** | "Available from Pro plans" |
+| **Downgrade Plan & No permission to receive alert from some protocols signal ** | "Protocol HYPERLIQUID isn't supported by your current plan. Upgrade to unlock more alerts." |
+| **Downgrade Plan & No permission to receive alert from Webhook ** | "Alert limit reached. Upgrade to avoid missing actions. (Webhook)" |
+| **Reaching the custom alert quota ** | "You are reaching the custom alert quota. Please upgrade to higher plan!" |
+| **Reaching the monthly alert quota ** | "You're reach the maximum of Monthly Quota in alert signals. Upgrade to unlock more alerts." |
+
+---
+
+## 🧩 4. Known Issues / Limitations
+---
+
+## 🧩 5. API & Data Source
+

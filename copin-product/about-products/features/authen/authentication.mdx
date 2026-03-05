@@ -1,0 +1,57 @@
+---
+title: "Authentication"
+description: "Helps users access the Copin site"
+---
+
+# Purpose & Goal
+Allow users to authenticate into Copin using **Web3 Wallet** or **Privy Gmail**.
+
+---
+
+## 🧩 1. User Flow / Preconditions
+- Users must have either a **Web3 wallet** or a **Gmail account** to log in.
+- Authentication works on both desktop and mobile browsers.
+
+---
+
+## 🧩 2. Description
+
+### 🔐 LOGIN WITH Web3 Wallet
+- Users authenticate using Web3 wallets (MetaMask, WalletConnect, etc.).
+- Powered by **SIWE (Sign-In With Ethereum)** through Privy.
+- Intended for Web3-native or crypto-experienced users.
+
+---
+
+### 🔐 LOGIN WITH PRIVY GMAIL
+
+**Purpose:**
+- Friendly for Web2 users.
+- Performs smoothly on mobile browsers.
+- Suitable for the future mobile version of Copin.
+- Does not require a Web3 wallet immediately → reduces entry friction for new users.
+
+---
+
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+
+## 🧩 4. API & Data Source
+
+### **Web3 Wallet Authentication**
+
+| Data | API Endpoint |
+|------|--------------|
+| **authenticate** | `//auth.privy.io/api/v1/siwe/authenticate` |
+| **login** | `//auth/privy/login` |
+
+---
+
+### **Privy Gmail Authentication**
+
+| Data | API Endpoint |
+|------|--------------|
+| **init** | `/api/v1/passwordless/init` |
+| **authenticate** | `//auth.privy.io/api/v1/passwordless/authenticate` |

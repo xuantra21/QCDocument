@@ -1,0 +1,52 @@
+---
+title: "Common Components"
+description: "List some common components"
+
+---
+
+## 🧩 1. Description
+
+### 🧩 GLOBAL SEARCH
+- Support Search by Trader Address, Txh
+- Not support Search by ENS Name
+- Max result is 10,000 records
+
+### 🧩 GLOBAL SEARCH
+- List all protocols based on user permission, grouped into Active and Closed protocols
+- Protocols without user permission will have disabled checkboxes
+- Each protocol displays:
++ Protocol name
++ MAU (Monthly Active Users)
++ OI (Open Interest)
+- Sort protocols by:
++ Sort by OI
++ Sort by A–Z
++ Sort by Traders
+
+- Search by protocol name: Auto-search starts from the first character input. Return all protocols whose names match the input
+- Search by chain (e.g. Arbitrum): Return all protocols deployed on the selected chain
+- Quick Select – All Perps: Automatically select all protocols within user permission
+- Quick Select – Copyable Perps: Automatically select all protocols within user permission and with copy trading enabled
+
+- Protocol status indicators:
++ Yellow dot → Tooltip: "The data of exchange is unstable"
++ Red dot → Tooltip: "Exchange has stopped operating"
+
+- Apply with URL:
++ Select 1 protocol (e.g. Avantis on Base) → /protocol=AVANTIS_BASE
++ Select multiple protocols → abbreviated format (e.g. /protocol=HMA-AVB)
+Abbreviation rule: First 2 letters of protocol name + first 1 letter of chain
+
+### 🧩 
+
+---
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **N/A ** |/|
+

@@ -1,0 +1,45 @@
+---
+title: "Trader Profile..."
+description: "Helps users see the ....."
+---
+
+# Purpose & Goal
+Support users to track ....
+
+---
+
+## 🧩 1. User Flow / Preconditions
+
+- View Trader Profile due to Permission
+
+---
+
+## 🧩 2. Description
+
+
+### LABEL TRADER by VOLUME
+
+| Tier | Label | Calculation Rule |
+|--------|---------|-----------------|
+| **VOLUME_TIER 1** | Shrimp |Average volume less than $1K|
+| **VOLUME_TIER 2** | Fish |Average volume between $1K and $10K|
+
+| Messegenser | Description/Call to action|
+|--------|---------|
+| **"Create BingX wallet success"** | Wallet is successfully connected|
+| **"Invalid API key"** | API key or Secret Key is invalid|
+| **"BingX wallet has been used on another copy wallet!"** | API Key that already in system|
+| **"Can't get exchange user detail!"** |Should create API & re-import or Contact to BE dev|
+
+
+---
+## 🧩 3. Known Issues / Limitations
+- N/A
+
+---
+## 🧩 4. API & Data Source
+
+| Data | API source |
+|--------|------------|
+| **N/A ** |/|
+
